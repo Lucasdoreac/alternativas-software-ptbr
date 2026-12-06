@@ -6,7 +6,7 @@
   },
   "harness": {
     "repository": "https://github.com/Lucasdoreac/personal-dev-harness",
-    "revision": "5a2726cd239b48fcdf1870d52155ad838502004a",
+    "revision": "a99f7fe4d7576314fd76ac7d417c7f41571fce69",
     "quality_policy_version": "1.3",
     "quality_policy_principles": [
       "diagnose-risk",
@@ -21,7 +21,7 @@
       "report-evidence"
     ],
     "quality_policy_sha256": "01a9041fcda69fd8e94e18ba93d1633286fa97d0cf12a7a413bbccbac9c01313",
-    "shared_policy_sha256": "c93b7bfe3a4a0823a0191faf9acf9397df3600d2843c78d299677a306350f1af"
+    "shared_policy_sha256": "63c6a25edc058bc9e6c110b4e9b7e311f702c2809c2e734a9fd3243ee547dba2"
   },
   "adapters": {
     "codex": {

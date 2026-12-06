@@ -1,6 +1,6 @@
 ---
 name: personal-dev-harness
-description: Apply or evolve Lucas's reusable development harness across personal, professional, organizational, and collaborative repositories, including agent configuration, project bootstrap, execution, and temporary-resource lifecycle. Use when establishing defaults for an existing or new repo; not for ordinary isolated code changes.
+description: Apply or evolve Lucas's reusable development harness across personal, professional, organizational, and collaborative repositories, including agent configuration, project bootstrap, execution, and temporary-resource lifecycle. Use when establishing defaults for an existing or new repo, and also whenever a gate, revert-check, handoff, agent launch or test guard fails during ordinary work, to decide where the permanent guard for that failure class lives (references/onde-mora-cada-guarda.md). Not for an ordinary code change that nothing failed on.
 ---
 
 # Personal development harness
@@ -8,6 +8,10 @@ description: Apply or evolve Lucas's reusable development harness across persona
 Treat the harness as a personal reusable platform with project adapters, not a set of copied per-repository instructions. The target covers Codex, Claude, and Antigravity where installed, macOS and Ubuntu, local repos and remotes, and projects created by SOBER. Apply policies only where Lucas has authority; collaboration or organization ownership does not imply permission to change collaborators' workflows.
 
 > **SOBER host (2026-10-23):** the Lenovo Ubuntu is retired; SOBER is being rebuilt natively on the Mac. See the [host transition note](../../README.md#sober-host-transition--2026-10-23).
+
+## When something fails during ordinary work
+
+Look up the failure class in [references/onde-mora-cada-guarda.md](references/onde-mora-cada-guarda.md), extend the guard that already covers it (or add one and its row in the same PR), and prove it bites with `scripts/revert_check.py`.
 
 ## Behavior claims and implementation evidence
 
@@ -89,6 +93,12 @@ real-use evidence, all over one core. Channels such as WhatsApp only call that c
 (Asset Studio + OpenToonz) and checker: [references/first-class-tools.md](references/first-class-tools.md),
 `scripts/tool_manifest_check.py`.
 
+## Claude Code on the host
+
+One memory for every project, app and account, Code Mode on for interactive sessions, and extra account
+profiles that share everything but the login: `claude/profiles.toml`, applied and checked by `sync.py`.
+Measurements and usage: [references/claude-code-host.md](references/claude-code-host.md).
+
 ## Agent and workflow boundaries
 
 - Give each worker a bounded mission: typed inputs/outputs, allowed tools,
@@ -139,6 +149,7 @@ and executor.
 - Keep source release separate from dependency discovery. Resolving packages or workflow actions must be an explicit plan operation, never a hidden side effect of a routine release request.
 - Prefer a reusable release command or adapter that safely chains these steps. Do not make the user repeat orchestration steps an adapter can reliably perform. Automatic merge/deploy may proceed only when the canonical plan's action-specific risk criteria pass and the adapter has a verified receipt; do not add a new owner confirmation between already authorized stages.
 - Make deployment decisions from the action-specific deploy gate; unrelated inventory blockers must not block an otherwise authorized manual deploy. Unknown production risk, unproven recovery, or unavailable required probes remain blockers.
+- Prove a revert-check with `scripts/revert_check.py -- <test command>` against the restored old function body; only `MORDE` (the test failed on its assertion) counts, `MOTIVO ERRADO` (import, attribute, name, fixture or collection error) and `NAO MORDE` prove nothing.
 - Reconcile uncertain deployment effects from durable receipts before retrying; never replay an effect merely because a client timed out. Track active process handles and wait at sensible intervals rather than polling continuously.
 - When harness guidance diverges from the canonical plan or the user's latest instruction, refactor its canonical source and align adapters/docs that carry stale behavior.
 
@@ -149,6 +160,7 @@ and executor.
 - A repair may fix a faulty guard implementation only when a regression test proves the intended protected invariant remains enforced. Never remove authorization, isolation, tenant boundaries, evidence requirements, or uncertain-effect reconciliation to make a gate pass. Do not buy credits or broaden a grant.
 - An external dependency pauses only effects that require the missing proof or grant. Keep the mission and monitor active; resume automatically when the dependency's verifiable resolution event arrives. Reconcile uncertain external effects before retrying.
 - Persist standing owner authorization as a revocable grant in the canonical plan/ledger, scoped to the exact repository, environment, and effect classes (such as merge and production deploy). An explicit scoped owner instruction can supply the authorization basis; preserve it rather than requesting it again. A mission may chain only effects covered by that grant; do not invent unspecified scope from owner status, a broad goal or a repository flag. Record the grant reference with every effect receipt.
+- Lucas's standing source-delivery grant (2026-11-29) covers publishing a mission branch, opening or updating its PR, and merging after the canonical gate passes for code implementation requests in repositories under his authority. Do not ask him to repeat that authorization. It does not cover production deploys, spending, public exposure, third-party communication, effects outside the repository, or repositories outside his authority; those still need their own grant and gate. Preserve the grant basis and action evidence in the canonical record available to that executor.
 - GitHub Actions never decides merge, deploy, or release acceptance in this harness. The canonical plan and its exact-SHA receipts are the sole decision authority; Actions output may be diagnostic only.
 
 ## Learning from operational failures
